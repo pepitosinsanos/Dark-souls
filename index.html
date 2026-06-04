@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Souls III - Registro de Jefes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variables de color temáticas */
+        :root {
+            --ds-bg: #0d0d0d;
+            --ds-card-bg: #1a1a1a;
+            --ds-text: #b3b3b3;
+            --ds-gold: #c69c6d;
+            --ds-fire: #d95319;
+            --ds-border: #333333;
+        }
+
+        body {
+            background-color: var(--ds-bg);
+            color: var(--ds-text);
+            font-family: 'Crimson Text', serif;
+            margin: 0;
+            padding: 0;
+            background-image: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+            min-height: 100vh;
+        }
+
+        /* Encabezado */
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            border-bottom: 2px solid var(--ds-border);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.5));
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: var(--ds-gold);
+            font-size: 3.5rem;
+            margin: 0;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(198, 156, 109, 0.4);
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            color: #888;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        /* Contenedor de la cuadrícula de jefes */
+        .boss-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        /* Tarjeta de cada Jefe */
+        .boss-card {
+            background-color: var(--ds-card-bg);
+            border: 1px solid var(--ds-border);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.9);
+            position: relative;
+        }
+
+        /* Efecto Hover (Efecto Ascua/Ember) */
+        .boss-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--ds-fire);
+            box-shadow: 0 5px 25px rgba(217, 83, 25, 0.3);
+        }
+
+        .boss-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--ds-border);
+            filter: grayscale(40%) contrast(120%);
+            transition: filter 0.3s ease;
+        }
+
+        .boss-card:hover .boss-image {
+            filter: grayscale(0%) contrast(110%);
+        }
+
+        .boss-info {
+            padding: 20px;
+        }
+
+        .boss-title {
+            font-family: 'Cinzel', serif;
+            color: var(--ds-gold);
+            font-size: 1.5rem;
+            margin: 0 0 10px 0;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .boss-lore {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin: 0 0 15px 0;
+        }
+
+        .boss-stats {
+            font-size: 0.9rem;
+            color: #777;
+            display: flex;
+            justify-content: space-between;
+            background: #111;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .boss-stats span {
+            color: var(--ds-fire);
+            font-weight: bold;
+        }
+
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-family: 'Cinzel', serif;
+            color: #555;
+            border-top: 1px solid var(--ds-border);
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Dark Souls III</h1>
+        <p class="subtitle">"Y así, el fuego se desvanece, y los Señores se quedan sin tronos."</p>
+    </header>
+
+    <div class="boss-container">
+
+        <div class="boss-card">
+            <img src="https://placehold.co/600x400/1a1a1a/c69c6d?text=Iudex+Gundyr" alt="Iudex Gundyr" class="boss-image">
+            <div class="boss-info">
+                <h2 class="boss-title">Iudex Gundyr</h2>
+                <p class="boss-lore">El juez de la ceniza que aguarda en el Cementerio de Ceniza para poner a prueba a aquellos que buscan reavivar la Llama. Ha sido corrompido por el Pus del Hombre.</p>
+                <div class="boss-stats">
+                    <div>Fase: <span>2</span></div>
+                    <div>Debilidad: <span>Fuego</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="boss-card">
+            <img src="https://placehold.co/600x400/1a1a1a/c69c6d?text=Vigilantes+del+Abismo" alt="Vigilantes del Abismo" class="boss-image">
+            <div class="boss-info">
+                <h2 class="boss-title">Vigilantes del Abismo</h2>
+                <p class="boss-lore">Los Señores de la Ceniza originales. Herederos de la sangre del Lobo de Artorias, juraron combatir la propagación del Abismo, pero terminaron sucumbiendo a él.</p>
+                <div class="boss-stats">
+                    <div>Fase: <span>2</span></div>
+                    <div>Debilidad: <span>Rayo</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="boss-card">
+            <img src="https://placehold.co/600x400/1a1a1a/c69c6d?text=Pontífice+Sulyvahn" alt="Pontífice Sulyvahn" class="boss-image">
+            <div class="boss-info">
+                <h2 class="boss-title">Pontífice Sulyvahn</h2>
+                <p class="boss-lore">El tirano de Irithyll del Valle Boreal. Usurpó el poder de la ciudad, encerró a los dioses y alimenta a Aldrich con sus prisioneros. Maneja las espadas de la herejía y la profanación.</p>
+                <div class="boss-stats">
+                    <div>Fase: <span>2</span></div>
+                    <div>Debilidad: <span>Parry</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="boss-card">
+            <img src="https://placehold.co/600x400/1a1a1a/c69c6d?text=Aldrich,+Devoradioses" alt="Aldrich" class="boss-image">
+            <div class="boss-info">
+                <h2 class="boss-title">Aldrich, el Devoradioses</h2>
+                <p class="boss-lore">Un clérigo que desarrolló un gusto por la carne humana hasta convertirse en fango. Se vio obligado a ser un Señor de la Ceniza y ahora devora a Gwyndolin en Anor Londo.</p>
+                <div class="boss-stats">
+                    <div>Fase: <span>2</span></div>
+                    <div>Debilidad: <span>Fuego / Rayo</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="boss-card">
+            <img src="https://placehold.co/600x400/1a1a1a/c69c6d?text=Bailarina+del+Valle+Boreal" alt="Bailarina del Valle Boreal" class="boss-image">
+            <div class="boss-info">
+                <h2 class="boss-title">Bailarina del Valle Boreal</h2>
+                <p class="boss-lore">Una antigua doncella de la realeza de Irithyll a la que Sulyvahn transformó en un monstruo y la envió lejos como guerrera exiliada. Sus movimientos son hipnóticos y mortales.</p>
+                <div class="boss-stats">
+                    <div>Fase: <span>2</span></div>
+                    <div>Debilidad: <span>Oscuridad</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="boss-card">
+            <img src="https://placehold.co/600x400/1a1a1a/c69c6d?text=Príncipes+Gemelos" alt="Príncipes Gemelos" class="boss-image">
+            <div class="boss-info">
+                <h2 class="boss-title">Lothric y Lorian</h2>
+                <p class="boss-lore">El Príncipe Lothric rechazó su deber de enlazar la Llama, prefiriendo ver el fin del mundo desde su castillo. Su hermano mayor, Lorian, quedó mudo e inválido por protegerlo.</p>
+                <div class="boss-stats">
+                    <div>Fase: <span>2</span></div>
+                    <div>Debilidad: <span>Rayo / Congelación</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="boss-card">
+            <img src="https://placehold.co/600x400/1a1a1a/c69c6d?text=Rey+Sin+Nombre" alt="Rey Sin Nombre" class="boss-image">
+            <div class="boss-info">
+                <h2 class="boss-title">El Rey Sin Nombre</h2>
+                <p class="boss-lore">El primogénito desterrado de Gwyn. Antaño un dios de la guerra que cazaba dragones, se alió con ellos y fue borrado de los anales de la historia.</p>
+                <div class="boss-stats">
+                    <div>Fase: <span>2</span></div>
+                    <div>Debilidad: <span>Oscuridad / Fuego</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="boss-card">
+            <img src="https://placehold.co/600x400/1a1a1a/c69c6d?text=Alma+de+Cenizas" alt="Alma de Cenizas" class="boss-image">
+            <div class="boss-info">
+                <h2 class="boss-title">Alma de Cenizas</h2>
+                <p class="boss-lore">La amalgama física de todos los Señores que alguna vez enlazaron la Primera Llama, incluyendo a Gwyn y al propio jugador de juegos pasados. El guardián final del Horno.</p>
+                <div class="boss-stats">
+                    <div>Fase: <span>2</span></div>
+                    <div>Debilidad: <span>Rayo / Oscuridad</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="boss-card">
+            <img src="https://placehold.co/600x400/1a1a1a/c69c6d?text=Hermana+Friede" alt="Hermana Friede" class="boss-image">
+            <div class="boss-info">
+                <h2 class="boss-title">Hermana Friede</h2>
+                <p class="boss-lore">(Mundo Pintado de Ariandel) Una Latente que eligió renunciar a la Llama y proteger la putrefacción pacífica del Mundo Pintado junto al Padre Ariandel.</p>
+                <div class="boss-stats">
+                    <div>Fase: <span>3</span></div>
+                    <div>Debilidad: <span>Oscuridad (Fase 1/2)</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="boss-card">
+            <img src="https://placehold.co/600x400/1a1a1a/c69c6d?text=Caballero+Esclavo+Gael" alt="Caballero Esclavo Gael" class="boss-image">
+            <div class="boss-info">
+                <h2 class="boss-title">Caballero Esclavo Gael</h2>
+                <p class="boss-lore">(La Ciudad Anillada) El portador del Alma Oscura original. Consumió a los reyes pigmeos en el fin del mundo para obtener el pigmento necesario para un nuevo mundo pintado.</p>
+                <div class="boss-stats">
+                    <div>Fase: <span>3</span></div>
+                    <div>Debilidad: <span>Veneno / Congelación</span></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Hashen to Ashes. Dust to Dust. Creado para los Latentes.</p>
+    </footer>
+
+</body>
+</html>
